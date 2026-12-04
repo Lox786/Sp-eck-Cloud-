@@ -6,54 +6,98 @@
 <meta name="theme-color" content="#090d18">
 <title>Sp!eck Cloud</title>
 <style>
-:root{--bg:#080c16;--panel:#111827;--panel2:#172235;--line:#26354b;--muted:#9aa9bd;--text:#f4f7fb;--accent:#7c5cff;--cyan:#35c9df;--green:#35d39a}
+:root{--bg:#080c16;--panel:#111827;--line:#26354b;--muted:#9aa9bd;--text:#f4f7fb;--accent:#7c5cff;--green:#35d39a;--red:#ff7373}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#24204b 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:1000px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 22px;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.brand span{color:#a895ff}.pill{border:1px solid #3c4c64;border-radius:30px;padding:7px 11px;color:var(--muted);font-size:12px}
-.hero{padding:28px 0 20px}.eyebrow{color:#b7aaff;font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.hero h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.device,.notice{background:linear-gradient(145deg,var(--panel),#0e1625);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:6px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.sectionhead h2{font-size:18px;margin:0}
+.brand{font-weight:800;font-size:21px}.brand span{color:#a895ff}.pill{border:1px solid #3c4c64;border-radius:30px;padding:7px 11px;color:var(--muted);font-size:12px}
+main{padding:24px 0}.auth,.stat,.device{background:linear-gradient(145deg,var(--panel),#0e1625);border:1px solid var(--line);border-radius:16px;padding:18px}
+.auth{max-width:460px;margin:30px auto}.auth h1{margin:0 0 8px;font-size:27px}.muted{color:var(--muted);line-height:1.55}
+label{display:block;margin:15px 0 6px;color:#c6d1e0;font-size:13px}input{width:100%;padding:13px;border-radius:10px;border:1px solid #394a63;background:#0a1220;color:white;font-size:16px}
 button{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;color:white;background:linear-gradient(110deg,var(--accent),#5942c9)}button.secondary{background:#24334a;border:1px solid #3a4d68}button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:9px;margin-top:16px}.actions button{flex:1}.message{min-height:22px;color:#ffd28a;font-size:13px;margin-top:12px}.hidden{display:none!important}
+.hero{padding:10px 0 20px}.eyebrow{color:#b7aaff;font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.hero h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:6px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.sectionhead h2{font-size:18px;margin:0}
 .devicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.device-top{display:flex;align-items:center;justify-content:space-between}.phoneicon{width:42px;height:52px;border:2px solid #7484a0;border-radius:9px;display:grid;place-items:center;color:#b9aaff;font-size:22px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:30px}.device h3{margin:13px 0 3px}.device p{margin:0 0 14px;color:var(--muted);font-size:13px}.device-actions{display:flex;gap:8px}.device-actions button{flex:1}
-.notice{margin-top:18px;border-color:#51452a;background:#1c1a13;color:#f4d99a;font-size:13px;line-height:1.55}
-.empty{color:var(--muted);padding:25px 16px;text-align:center;border:1px dashed #3b4b63;border-radius:15px}
+.notice{margin-top:18px;border:1px solid #51452a;border-radius:14px;padding:14px;background:#1c1a13;color:#f4d99a;font-size:13px;line-height:1.55}
 footer{color:#728198;text-align:center;font-size:12px;padding:28px 0 10px}
 @media(max-width:520px){.wrap{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.sectionhead{align-items:flex-start;flex-direction:column}.sectionhead button{width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">☁ <span>Sp!eck</span> Cloud</div><div class="pill">V1 • Prototype</div></header>
-<section class="hero"><div class="eyebrow">Your Android. In the Cloud.</div><h1>Cloud Phone Dashboard</h1><p>Manage your virtual Android devices from one simple dashboard. Connect a cloud server to enable real devices.</p></section>
-<section class="stats">
- <div class="stat"><small>My devices</small><strong id="count">1</strong></div>
- <div class="stat"><small>Running</small><strong id="running">0</strong></div>
- <div class="stat"><small>Plan</small><strong style="font-size:18px">Free</strong></div>
+<header class="top"><div class="brand">☁ <span>Sp!eck</span> Cloud</div><div style="display:flex;gap:8px;align-items:center"><span class="pill">V2 • Login prototype</span><button id="logout" class="secondary hidden">Logout</button></div></header>
+
+<section id="authView" class="auth">
+ <div class="eyebrow">Welcome to Sp!eck Cloud</div><h1 id="authTitle">Create your account</h1>
+ <p class="muted">Sign up or log in with your email address.</p>
+ <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+ <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+ <div class="actions"><button id="signup">Sign up</button><button id="login" class="secondary">Log in</button></div>
+ <div id="authMessage" class="message" role="status"></div>
 </section>
-<div class="sectionhead"><h2>My Cloud Phones</h2><button id="add">＋ Add Cloud Phone</button></div>
-<div class="devicegrid" id="devices">
- <article class="device">
-  <div class="device-top"><div class="phoneicon">▯</div><span class="status" id="state0">Not connected</span></div>
-  <h3>My Android 01</h3><p>Android device • Server not connected</p>
-  <div class="device-actions"><button class="start" data-id="0">Start</button><button class="secondary stop" data-id="0" disabled>Stop</button></div>
- </article>
+
+<main id="appView" class="hidden">
+ <section class="hero"><div class="eyebrow">Your Android. In the Cloud.</div><h1>Cloud Phone Dashboard</h1><p>Welcome, <strong id="userEmail"></strong>. Manage your virtual Android device dashboard.</p></section>
+ <section class="stats">
+  <div class="stat"><small>My devices</small><strong id="count">1</strong></div>
+  <div class="stat"><small>Running</small><strong id="running">0</strong></div>
+  <div class="stat"><small>Plan</small><strong style="font-size:18px">Free</strong></div>
+ </section>
+ <div class="sectionhead"><h2>My Cloud Phones</h2><button id="add">＋ Add Cloud Phone</button></div>
+ <div class="devicegrid" id="devices">
+  <article class="device"><div class="device-top"><div class="phoneicon">▯</div><span class="status">Not connected</span></div><h3>My Android 01</h3><p>Android device • Server not connected</p><div class="device-actions"><button class="start">Start</button><button class="secondary stop" disabled>Stop</button></div></article>
+ </div>
+ <div class="notice"><strong>Prototype notice:</strong> Login is connected to Firebase Authentication. Cloud-device Start/Stop is still a demo; no real Android server is connected yet.</div>
+</main>
+<footer>Sp!eck Cloud • Early testing</footer>
 </div>
-<div class="notice"><strong>Prototype notice:</strong> This dashboard is a front-end demo only. Start/Stop controls do not launch a real cloud Android yet. A compatible Linux host, Android virtualization, streaming/control service, and secure backend are required.</div>
-<footer>Sp!eck Cloud • Built for early testing</footer>
-</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
-let devices=1;
-document.getElementById('add').addEventListener('click',()=>{
- if(devices>=3){alert('Prototype limit: 3 demo devices.');return;}
- const id=devices++;
- const card=document.createElement('article');card.className='device';
- card.innerHTML=`<div class="device-top"><div class="phoneicon">▯</div><span class="status" id="state${id}">Not connected</span></div><h3>My Android 0${id+1}</h3><p>Android device • Server not connected</p><div class="device-actions"><button class="start" data-id="${id}">Start</button><button class="secondary stop" data-id="${id}" disabled>Stop</button></div>`;
- document.getElementById('devices').appendChild(card);document.getElementById('count').textContent=devices;wire(card);
-});
-function wire(root=document){
- root.querySelectorAll('.start').forEach(b=>{if(b.dataset.wired)return;b.dataset.wired='1';b.addEventListener('click',()=>alert('Cloud server is not connected yet. This is only the dashboard prototype.'));});
- root.querySelectorAll('.stop').forEach(b=>{if(b.dataset.wired)return;b.dataset.wired='1';b.addEventListener('click',()=>alert('No cloud session is running in this prototype.'));});
+const firebaseConfig = {
+  apiKey: "AIzaSyAH8F99hG8mZy-94khXVrWaaq9TrvbtiS4",
+  authDomain: "sp-eck-cloud.firebaseapp.com",
+  projectId: "sp-eck-cloud",
+  storageBucket: "sp-eck-cloud.firebasestorage.app",
+  messagingSenderId: "258778345107",
+  appId: "1:258778345107:web:e77d5e258919da3d6a2766",
+  measurementId: "G-ELW26VJ4NV"
+};
+
+const authView=document.getElementById('authView');
+const appView=document.getElementById('appView');
+const message=document.getElementById('authMessage');
+const logout=document.getElementById('logout');
+let auth=null;
+
+function showMessage(text){message.textContent=text;}
+function credentials(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ if(!email || !password) throw new Error('Email aur password dono enter karo.');
+ if(password.length<6) throw new Error('Password kam se kam 6 characters ka hona chahiye.');
+ return {email,password};
 }
-wire();
+try{
+ firebase.initializeApp(firebaseConfig);
+ auth=firebase.auth();
+ document.getElementById('signup').addEventListener('click',async()=>{
+  try{const c=credentials();showMessage('Account create ho raha hai...');await auth.createUserWithEmailAndPassword(c.email,c.password);showMessage('Account created!');}
+  catch(e){showMessage(e.message);}
+ });
+ document.getElementById('login').addEventListener('click',async()=>{
+  try{const c=credentials();showMessage('Login ho raha hai...');await auth.signInWithEmailAndPassword(c.email,c.password);}
+  catch(e){showMessage(e.message);}
+ });
+ logout.addEventListener('click',()=>auth.signOut());
+ auth.onAuthStateChanged(user=>{
+  if(user){authView.classList.add('hidden');appView.classList.remove('hidden');logout.classList.remove('hidden');document.getElementById('userEmail').textContent=user.email||'user';}
+  else{authView.classList.remove('hidden');appView.classList.add('hidden');logout.classList.add('hidden');}
+ });
+}catch(e){showMessage('Firebase load nahi hua. Internet check karke page refresh karo.');}
+document.getElementById('add').addEventListener('click',()=>alert('Demo only: real cloud server abhi connect nahi hai.'));
+document.querySelectorAll('.start').forEach(b=>b.addEventListener('click',()=>alert('Cloud server abhi connect nahi hai.')));
 </script>
 </body></html>
