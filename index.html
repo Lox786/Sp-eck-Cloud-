@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Sp!eck Cloud</title>
+<style>
+:root{--bg:#080c16;--panel:#111827;--panel2:#172235;--line:#26354b;--muted:#9aa9bd;--text:#f4f7fb;--accent:#7c5cff;--cyan:#35c9df;--green:#35d39a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#24204b 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 22px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.brand span{color:#a895ff}.pill{border:1px solid #3c4c64;border-radius:30px;padding:7px 11px;color:var(--muted);font-size:12px}
+.hero{padding:28px 0 20px}.eyebrow{color:#b7aaff;font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}.hero h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.device,.notice{background:linear-gradient(145deg,var(--panel),#0e1625);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:6px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.sectionhead h2{font-size:18px;margin:0}
+button{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;color:white;background:linear-gradient(110deg,var(--accent),#5942c9)}button.secondary{background:#24334a;border:1px solid #3a4d68}button:disabled{opacity:.55;cursor:not-allowed}
+.devicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.device-top{display:flex;align-items:center;justify-content:space-between}.phoneicon{width:42px;height:52px;border:2px solid #7484a0;border-radius:9px;display:grid;place-items:center;color:#b9aaff;font-size:22px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:30px}.device h3{margin:13px 0 3px}.device p{margin:0 0 14px;color:var(--muted);font-size:13px}.device-actions{display:flex;gap:8px}.device-actions button{flex:1}
+.notice{margin-top:18px;border-color:#51452a;background:#1c1a13;color:#f4d99a;font-size:13px;line-height:1.55}
+.empty{color:var(--muted);padding:25px 16px;text-align:center;border:1px dashed #3b4b63;border-radius:15px}
+footer{color:#728198;text-align:center;font-size:12px;padding:28px 0 10px}
+@media(max-width:520px){.wrap{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.sectionhead{align-items:flex-start;flex-direction:column}.sectionhead button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">☁ <span>Sp!eck</span> Cloud</div><div class="pill">V1 • Prototype</div></header>
+<section class="hero"><div class="eyebrow">Your Android. In the Cloud.</div><h1>Cloud Phone Dashboard</h1><p>Manage your virtual Android devices from one simple dashboard. Connect a cloud server to enable real devices.</p></section>
+<section class="stats">
+ <div class="stat"><small>My devices</small><strong id="count">1</strong></div>
+ <div class="stat"><small>Running</small><strong id="running">0</strong></div>
+ <div class="stat"><small>Plan</small><strong style="font-size:18px">Free</strong></div>
+</section>
+<div class="sectionhead"><h2>My Cloud Phones</h2><button id="add">＋ Add Cloud Phone</button></div>
+<div class="devicegrid" id="devices">
+ <article class="device">
+  <div class="device-top"><div class="phoneicon">▯</div><span class="status" id="state0">Not connected</span></div>
+  <h3>My Android 01</h3><p>Android device • Server not connected</p>
+  <div class="device-actions"><button class="start" data-id="0">Start</button><button class="secondary stop" data-id="0" disabled>Stop</button></div>
+ </article>
+</div>
+<div class="notice"><strong>Prototype notice:</strong> This dashboard is a front-end demo only. Start/Stop controls do not launch a real cloud Android yet. A compatible Linux host, Android virtualization, streaming/control service, and secure backend are required.</div>
+<footer>Sp!eck Cloud • Built for early testing</footer>
+</div>
+<script>
+let devices=1;
+document.getElementById('add').addEventListener('click',()=>{
+ if(devices>=3){alert('Prototype limit: 3 demo devices.');return;}
+ const id=devices++;
+ const card=document.createElement('article');card.className='device';
+ card.innerHTML=`<div class="device-top"><div class="phoneicon">▯</div><span class="status" id="state${id}">Not connected</span></div><h3>My Android 0${id+1}</h3><p>Android device • Server not connected</p><div class="device-actions"><button class="start" data-id="${id}">Start</button><button class="secondary stop" data-id="${id}" disabled>Stop</button></div>`;
+ document.getElementById('devices').appendChild(card);document.getElementById('count').textContent=devices;wire(card);
+});
+function wire(root=document){
+ root.querySelectorAll('.start').forEach(b=>{if(b.dataset.wired)return;b.dataset.wired='1';b.addEventListener('click',()=>alert('Cloud server is not connected yet. This is only the dashboard prototype.'));});
+ root.querySelectorAll('.stop').forEach(b=>{if(b.dataset.wired)return;b.dataset.wired='1';b.addEventListener('click',()=>alert('No cloud session is running in this prototype.'));});
+}
+wire();
+</script>
+</body></html>
